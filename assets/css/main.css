@@ -1164,6 +1164,23 @@ a:hover {
     }
 }
 
+.skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2000;
+    padding: 0.625rem 1rem;
+    background: var(--primary-color);
+    color: var(--dark-bg);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 :focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;

@@ -24,7 +24,7 @@
     // ===================================
     // Smooth Scrolling for Navigation Links
     // ===================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
@@ -54,7 +54,8 @@
 
     function toggleMobileMenu() {
         mobileMenu.classList.toggle('active');
-        mobileMenuToggle.classList.toggle('active');
+        const isOpen = mobileMenuToggle.classList.toggle('active');
+        mobileMenuToggle.setAttribute('aria-expanded', isOpen);
         document.body.classList.toggle('menu-open');
     }
 
