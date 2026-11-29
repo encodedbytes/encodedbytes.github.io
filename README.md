@@ -60,7 +60,13 @@ encodedbytes.github.io/
 │   │   └── main.css
 │   └── js/
 │       └── main.js
+├── images/
+│   ├── logo.svg
+│   ├── apple-touch-icon.png
+│   └── og-image.png
 ├── _config.yml
+├── CNAME
+├── favicon.ico
 ├── Gemfile
 ├── index.html
 └── README.md
@@ -90,11 +96,7 @@ Edit CSS variables in `assets/css/main.css`:
 
 ### Contact Form
 
-To enable the contact form, sign up at [Formspree](https://formspree.io/) and replace `YOUR_FORM_ID` in `index.html`:
-
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
+The contact form posts to [Formspree](https://formspree.io/) (form ID set in the `action` attribute in `index.html`) and is submitted in the background by `assets/js/main.js`, showing an inline success or error message.
 
 ## 📝 Best Practices Implemented
 
@@ -125,7 +127,6 @@ This is a private company website. For business inquiries, please contact us thr
 ## 📧 Contact
 
 - **Email**: support@encodedbytes.com
-- **Phone**: +1 (555) 123-4567
 - **GitHub**: [@encodedbytes](https://github.com/encodedbytes)
 
 ---

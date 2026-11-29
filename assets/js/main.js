@@ -10,7 +10,6 @@
     // Navbar Scroll Effect
     // ===================================
     const navbar = document.querySelector('.navbar');
-    let lastScroll = 0;
 
     window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
@@ -20,8 +19,6 @@
         } else {
             navbar.style.boxShadow = '0 1px 2px 0 rgb(0 0 0 / 0.05)';
         }
-
-        lastScroll = currentScroll;
     });
 
     // ===================================
@@ -114,33 +111,37 @@
     document.head.appendChild(style);
 
     // ===================================
-    // Form Validation and Enhancement
+    // Contact Form: submit without leaving the page
     // ===================================
     const contactForm = document.querySelector('.contact-form form');
 
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            const name = this.querySelector('#name').value.trim();
-            const email = this.querySelector('#email').value.trim();
-            const message = this.querySelector('#message').value.trim();
+        const status = contactForm.querySelector('.form-status');
+        const submitButton = contactForm.querySelector('button[type="submit"]');
 
-            if (!name || !email || !message) {
-                e.preventDefault();
-                alert('Please fill in all fields');
-                return;
-            }
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            submitButton.disabled = true;
+            status.className = 'form-status';
+            status.textContent = 'Sending…';
 
-            if (!isValidEmail(email)) {
-                e.preventDefault();
-                alert('Please enter a valid email address');
-                return;
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok) throw new Error(response.status);
+                contactForm.reset();
+                status.classList.add('success');
+                status.textContent = "Thanks! Your message has been sent. We'll get back to you soon.";
+            } catch (err) {
+                status.classList.add('error');
+                status.textContent = 'Something went wrong. Please email us at support@encodedbytes.com.';
+            } finally {
+                submitButton.disabled = false;
             }
         });
-    }
-
-    function isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
     }
 
     // ===================================
@@ -186,47 +187,6 @@
     });
 
     // ===================================
-    // Lazy Loading for Images
-    // ===================================
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.src = img.dataset.src;
-                    img.classList.add('loaded');
-                    imageObserver.unobserve(img);
-                }
-            });
-        });
-
-        document.querySelectorAll('img[data-src]').forEach(img => {
-            imageObserver.observe(img);
-        });
-    }
-
-    // ===================================
-    // Performance: Debounce Function
-    // ===================================
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-
-    // ===================================
-    // Console Easter Egg
-    // ===================================
-    console.log('%c👋 Welcome to EncodedBytes!', 'font-size: 24px; font-weight: bold; color: #3b82f6;');
-    console.log('%cWe are hiring! Check out our GitHub: https://github.com/encodedbytes', 'font-size: 14px; color: #10b981;');
-
-    // ===================================
     // Stats Counter Animation
     // ===================================
     const statNumbers = document.querySelectorAll('.stat-number');
@@ -270,42 +230,12 @@
     }
 
     // ===================================
-    // Mobile Menu Responsive Styles
+    // Footer Year
     // ===================================
-    const mediaQuery = window.matchMedia('(max-width: 968px)');
-
-    function handleMobileMenu(e) {
-        if (e.matches) {
-            const style = document.createElement('style');
-            style.id = 'mobile-menu-styles';
-            style.textContent = `
-                .nav-menu.active {
-                    transform: translateY(0) !important;
-                    opacity: 1 !important;
-                    display: flex !important;
-                }
-                body.menu-open {
-                    overflow: hidden;
-                }
-                .mobile-menu-toggle.active span:nth-child(1) {
-                    transform: rotate(45deg) translate(5px, 5px);
-                }
-                .mobile-menu-toggle.active span:nth-child(2) {
-                    opacity: 0;
-                }
-                .mobile-menu-toggle.active span:nth-child(3) {
-                    transform: rotate(-45deg) translate(7px, -6px);
-                }
-            `;
-
-            if (!document.getElementById('mobile-menu-styles')) {
-                document.head.appendChild(style);
-            }
-        }
+    const year = document.getElementById('year');
+    if (year) {
+        year.textContent = new Date().getFullYear();
     }
-
-    mediaQuery.addListener(handleMobileMenu);
-    handleMobileMenu(mediaQuery);
 
     // ===================================
     // Initialization Complete

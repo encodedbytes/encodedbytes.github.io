@@ -9,11 +9,33 @@
 
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://encodedbytes.github.io/">
+    <meta property="og:url" content="https://www.encodedbytes.com/">
+    <meta property="og:site_name" content="EncodedBytes">
     <meta property="og:title" content="EncodedBytes - IT, AI, Systems Administration & DevOps">
     <meta property="og:description" content="Expert solutions in Information Technology, Artificial Intelligence, Systems Administration, and DevOps.">
+    <meta property="og:image" content="https://www.encodedbytes.com/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <title>EncodedBytes - IT, AI, Systems Administration & DevOps</title>
+
+    <link rel="canonical" href="https://www.encodedbytes.com/">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EncodedBytes",
+        "url": "https://www.encodedbytes.com/",
+        "logo": "https://www.encodedbytes.com/images/apple-touch-icon.png",
+        "email": "support@encodedbytes.com",
+        "sameAs": ["https://github.com/encodedbytes"]
+    }
+    </script>
 
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +92,7 @@
                         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                         <span class="terminal-title">~/infra — deploy</span>
                     </div>
-<pre class="terminal-body"><span class="prompt">$</span> <span class="cmd">terraform apply -auto-approve</span>
+<pre class="terminal-body"><span class="prompt">$</span> <span class="cmd">terraform apply</span>
   <span class="add">+</span> aws_eks_cluster.prod        <span class="dim">created</span>
   <span class="add">+</span> helm_release.inference      <span class="dim">created</span>
   <span class="add">+</span> aws_cloudwatch_alarm.p99    <span class="dim">created</span>
@@ -309,6 +331,7 @@ gateway-5d2e8a        1/1     <span class="ok">Running</span>
                             <textarea id="message" name="message" rows="5" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">Send Message</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -343,7 +366,7 @@ gateway-5d2e8a        1/1     <span class="ok">Running</span>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 EncodedBytes. All rights reserved.</p>
+                <p>&copy; <span id="year">2026</span> EncodedBytes. All rights reserved.</p>
             </div>
         </div>
     </footer>

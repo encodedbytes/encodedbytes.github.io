@@ -5,14 +5,13 @@ description: >-
   Systems Administration, and DevOps. Transforming businesses through
   innovative technology and intelligent automation.
 baseurl: ""
-url: "https://encodedbytes.github.io"
+url: "https://www.encodedbytes.com"
 
 # Company information
 company:
   name: EncodedBytes
   tagline: "Innovating Technology, Encoding Success"
   email: support@encodedbytes.com
-  phone: "+1 (555) 123-4567"
 
 # Social media
 social:
